@@ -1,0 +1,116 @@
+[
+  {
+    "strana": "Pro Světelsko",
+    "clenove": [
+      {
+        "id": "bezouska_m",
+        "jmeno": "M. Bezouška"
+      },
+      {
+        "id": "boudnikova_l",
+        "jmeno": "L. Boudníková"
+      },
+      {
+        "id": "filippi_a",
+        "jmeno": "A. Filippi"
+      },
+      {
+        "id": "hula_r",
+        "jmeno": "R. Hůla"
+      },
+      {
+        "id": "korinek_j",
+        "jmeno": "J. Kořínek"
+      },
+      {
+        "id": "lepeskova_k",
+        "jmeno": "K. Lepešková"
+      },
+      {
+        "id": "rosecky_t",
+        "jmeno": "T. Rosecký"
+      }
+    ]
+  },
+  {
+    "strana": "KDU-ČSL a NK",
+    "clenove": [
+      {
+        "id": "aubrecht_f",
+        "jmeno": "F. Aubrecht"
+      },
+      {
+        "id": "cudlinova_j",
+        "jmeno": "J. Cudlínová"
+      },
+      {
+        "id": "cihak_p",
+        "jmeno": "P. Čihák"
+      },
+      {
+        "id": "prasek_j",
+        "jmeno": "J. Prášek"
+      },
+      {
+        "id": "tourek_j",
+        "jmeno": "J. Tourek"
+      }
+    ]
+  },
+  {
+    "strana": "Srdcem pro Světlou",
+    "clenove": [
+      {
+        "id": "slosrova_m",
+        "jmeno": "M. Šlosrová"
+      },
+      {
+        "id": "vorlickova_r",
+        "jmeno": "R. Vorlíčková"
+      },
+      {
+        "id": "wagner_t",
+        "jmeno": "T. Wagner"
+      }
+    ]
+  },
+  {
+    "strana": "SPD",
+    "clenove": [
+      {
+        "id": "reichl_r",
+        "jmeno": "R. Reichl"
+      },
+      {
+        "id": "valenta_j",
+        "jmeno": "J. Valenta"
+      }
+    ]
+  },
+  {
+    "strana": "Světelská iniciativa",
+    "clenove": [
+      {
+        "id": "myslivcova_j",
+        "jmeno": "J. Myslivcová"
+      },
+      {
+        "id": "prasek_v",
+        "jmeno": "V. Prášek"
+      }
+    ]
+  },
+  {
+    "strana": "Změna pro Světlou",
+    "clenove": [
+      {
+        "id": "adam_j",
+        "jmeno": "J. Adam"
+      },
+      {
+        "id": "pajerova_d",
+        "jmeno": "D. Pajerová"
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "nazev": "Ukázka: smyšlené hlasování",
+    "datum": "2026-12-09",
+    "popis": "Vymyšlená data pro ukázku vzhledu. Před spuštěním smažte.",
+    "video": "",
+    "bezouska_m": "proti",
+    "boudnikova_l": "proti",
+    "filippi_a": "proti",
+    "hula_r": "proti",
+    "korinek_j": "proti",
+    "lepeskova_k": "proti",
+    "rosecky_t": "proti",
+    "aubrecht_f": "proti",
+    "cudlinova_j": "proti",
+    "cihak_p": "proti",
+    "prasek_j": "proti",
+    "tourek_j": "proti",
+    "slosrova_m": "pro",
+    "vorlickova_r": "pro",
+    "wagner_t": "pro",
+    "reichl_r": "zdrzel",
+    "valenta_j": "zdrzel",
+    "myslivcova_j": "pro",
+    "prasek_v": "pro",
+    "adam_j": "nehlasoval",
+    "pajerova_d": "pro"
+  }
+]
