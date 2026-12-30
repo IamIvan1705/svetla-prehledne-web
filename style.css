@@ -25,3 +25,7 @@ article img{max-width:100%;border-radius:10px}
 .result{display:inline-block;color:#fff;border-radius:8px;padding:4px 12px;font-weight:800;background:#e54b4b}.result.ok{background:#00bf63}
 .table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}
 td,th{padding:8px;border-bottom:1px solid var(--gray);text-align:left}
+.meeting{margin-bottom:12px}
+.meeting summary{cursor:pointer;background:var(--red);color:#fff;border-radius:14px;padding:14px 18px;font-weight:800}
+.meeting summary small{display:block;font-weight:600;margin-left:1.1em}
+.meeting .grid{margin-top:10px}

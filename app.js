@@ -19,15 +19,19 @@ const key=x=>encodeURIComponent(`${x.datum}-${x.nazev||x.nadpis}`);
 const aCard=a=>`<a class="card" href="#/clanek/${key(a)}"><small>${esc(a.typ)} · ${datum(a.datum)}</small><h3>${esc(a.nadpis)}</h3><div>${esc(a.perex)}</div></a>`;
 const hCard=h=>`<a class="card" href="#/detail/${key(h)}"><small>Zastupitelstvo ${datum(h.datum)}</small><h3>${esc(h.nazev)}</h3>${badge(h)}</a>`;
 const grid=(l,f)=>l.length?`<div class="grid">${l.map(f).join("")}</div>`:"<p>Zatím tu nic není.</p>";
+// Hlasování seskupená podle data zastupitelstva (nejnovější nahoře).
+let opened="";
+const groups=H=>{const g={};H.forEach(h=>(g[String(h.datum).slice(0,10)]??=[]).push(h));
+  return Object.entries(g).map(([d,l])=>`<details class="meeting"${d===opened?" open":""}><summary>Zastupitelstvo ${datum(d)}<small>Počet hlasování: ${l.length}</small></summary>${grid(l.sort((a,b)=>a._i-b._i),hCard)}</details>`).join("")||"<p>Zatím tu nic není.</p>"};
 function render(){
   const [,page="",id]=location.hash.split("/");
   const A=newest(data.a),H=newest(data.h);let out;
   if(page==="clanky")out=`<h2>Články a novinky</h2>${grid(A,aCard)}`;
-  else if(page==="hlasovani")out=`<h2>Jmenovité hlasování</h2>${grid(H,hCard)}`;
+  else if(page==="hlasovani")out=`<h2>Jmenovité hlasování</h2><p>Vyberte zastupitelstvo.</p>${groups(H)}`;
   else if(page==="clanek"){const a=A.find(x=>key(x)===id);
     out=a?`<article><div class="hero"><h1>${esc(a.nadpis)}</h1><p>${esc(a.typ)} · ${datum(a.datum)}</p></div>${a.obrazek?`<img src="${esc(a.obrazek)}" alt="">`:""}${clean(a.text)}</article>`:"<p>Článek nenalezen.</p>";}
   else if(page==="detail"){const h=H.find(x=>key(x)===id);
-    if(!h)out="<p>Hlasování nenalezeno.</p>";else{const c=count(h);
+    if(!h)out="<p>Hlasování nenalezeno.</p>";else{opened=String(h.datum).slice(0,10);const c=count(h);
     out=`<div class="hero"><h1>${esc(h.nazev)}</h1><p>Zastupitelstvo ${datum(h.datum)}</p></div><p>${esc(h.popis)}</p>${/^https:\/\//.test(h.video||"")?`<p><a href="${esc(h.video)}">Záznam z jednání</a></p>`:""}${badge(h)}
     <div class="totals">${Object.keys(V).map(k=>`<div>${icon(k)}${V[k][1]}: ${c[k]}</div>`).join("")}</div>
     <div class="parties">${data.z.map(s=>`<div class="party"><h3>${esc(s.strana)}</h3>${s.clenove.map(m=>`<div class="person">${icon(h[m.id])}${esc(m.jmeno)}</div>`).join("")}</div>`).join("")}</div>`;}}
