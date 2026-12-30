@@ -26,7 +26,7 @@ const groups=H=>{const g={};H.forEach(h=>(g[String(h.datum).slice(0,10)]??=[]).p
 function render(){
   const [,page="",id]=location.hash.split("/");
   // Skryté záznamy se na webu nezobrazují ani nezapočítávají.
-  const A=newest(data.a).filter(x=>!x.skryto),H=newest(data.h).filter(x=>!x.skryto&&!data.s.some(z=>String(z.datum).slice(0,10)===String(x.datum).slice(0,10)));let out;
+  const A=newest(data.a).filter(x=>!x.skryto),H=newest(data.h).filter(x=>!x.skryto);let out;
   if(page==="clanky")out=`<h2>Články a novinky</h2>${grid(A,aCard)}`;
   else if(page==="hlasovani")out=`<h2>Jmenovité hlasování</h2><p>Vyberte zastupitelstvo.</p>${groups(H)}`;
   else if(page==="clanek"){const a=A.find(x=>key(x)===id);
@@ -41,6 +41,7 @@ function render(){
   document.getElementById("obsah").innerHTML=out;scrollTo(0,0);
 }
 const load=f=>fetch(`content/${f}.json`,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
-// Soubor se skrytými zastupitelstvy vznikne až při prvním uložení v redakci.
-Promise.all([...["clanky","hlasovani","zastupitele"].map(load),load("skryta").catch(()=>[])]).then(([a,h,z,s])=>{data={a,h,z,s:Array.isArray(s)?s:[]};render();addEventListener("hashchange",render)})
+// Hlasování jsou uložená po zastupitelstvech, web si z nich udělá jeden seznam s datem.
+const flatten=f=>(f.zastupitelstva||[]).filter(m=>!m.skryto).flatMap(m=>(m.hlasovani||[]).map(v=>({...v,datum:m.datum})));
+Promise.all(["clanky","hlasovani","zastupitele"].map(load)).then(([a,h,z])=>{data={a,h:flatten(h),z};render();addEventListener("hashchange",render)})
   .catch(()=>document.getElementById("obsah").textContent="Obsah se nepodařilo načíst.");
