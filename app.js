@@ -36,7 +36,7 @@ function render(){
     <div class="totals">${Object.keys(V).map(k=>`<div>${icon(k)}${V[k][1]}: ${c[k]}</div>`).join("")}</div>
     <div class="parties">${data.z.map(s=>`<div class="party"><h3>${esc(s.strana)}</h3>${s.clenove.map(m=>`<div class="person">${icon(h[m.id])}${esc(m.jmeno)}</div>`).join("")}</div>`).join("")}</div>`;}}
   else if(page==="zastupitele")out=`<h2>Jak kdo hlasoval</h2><p>Součet za všechna zveřejněná hlasování.</p><div class="table"><table><tr><th>Zastupitel</th><th>Strana</th>${Object.values(V).map(v=>`<th>${v[1]}</th>`).join("")}</tr>${data.z.flatMap(s=>s.clenove.map(m=>`<tr><td>${esc(m.jmeno)}</td><td>${esc(s.strana)}</td>${Object.keys(V).map(k=>`<td>${H.filter(h=>h[m.id]===k).length}</td>`).join("")}</tr>`)).join("")}</table></div>`;
-  else out=`<div class="hero"><h1>Světlá přehledně</h1><p>Co se děje na zastupitelstvu, srozumitelně.</p></div><h2>Nejnovější</h2>${grid(A.slice(0,6),aCard)}<h2>Poslední hlasování</h2>${grid(H.slice(0,6),hCard)}`;
+  else out=`<div class="hero"><h1>Světlá přehledně</h1><p>Statistiky hlasování zastupitelů, přehledné informace a novinky z města na jednom místě.</p></div><h2>Nejnovější</h2>${grid(A.slice(0,6),aCard)}<h2>Poslední hlasování</h2>${grid(H.slice(0,6),hCard)}`;
   document.getElementById("obsah").innerHTML=out;scrollTo(0,0);
 }
 const load=f=>fetch(`content/${f}.json`,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
