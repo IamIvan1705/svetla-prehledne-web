@@ -25,7 +25,8 @@ const groups=H=>{const g={};H.forEach(h=>(g[String(h.datum).slice(0,10)]??=[]).p
   return Object.entries(g).map(([d,l])=>`<details class="meeting"${d===opened?" open":""}><summary>Zastupitelstvo ${datum(d)}<small>Počet hlasování: ${l.length}</small></summary>${grid(l.sort((a,b)=>a._i-b._i),hCard)}</details>`).join("")||"<p>Zatím tu nic není.</p>"};
 function render(){
   const [,page="",id]=location.hash.split("/");
-  const A=newest(data.a),H=newest(data.h);let out;
+  // Skryté záznamy se na webu nezobrazují ani nezapočítávají.
+  const A=newest(data.a).filter(x=>!x.skryto),H=newest(data.h).filter(x=>!x.skryto&&!data.s.some(z=>String(z.datum).slice(0,10)===String(x.datum).slice(0,10)));let out;
   if(page==="clanky")out=`<h2>Články a novinky</h2>${grid(A,aCard)}`;
   else if(page==="hlasovani")out=`<h2>Jmenovité hlasování</h2><p>Vyberte zastupitelstvo.</p>${groups(H)}`;
   else if(page==="clanek"){const a=A.find(x=>key(x)===id);
@@ -36,9 +37,10 @@ function render(){
     <div class="totals">${Object.keys(V).map(k=>`<div>${icon(k)}${V[k][1]}: ${c[k]}</div>`).join("")}</div>
     <div class="parties">${data.z.map(s=>`<div class="party"><h3>${esc(s.strana)}</h3>${s.clenove.map(m=>`<div class="person">${icon(h[m.id])}${esc(m.jmeno)}</div>`).join("")}</div>`).join("")}</div>`;}}
   else if(page==="zastupitele")out=`<h2>Jak kdo hlasoval</h2><p>Součet za všechna zveřejněná hlasování.</p><div class="table"><table><tr><th>Zastupitel</th><th>Strana</th>${Object.values(V).map(v=>`<th>${v[1]}</th>`).join("")}</tr>${data.z.flatMap(s=>s.clenove.map(m=>`<tr><td>${esc(m.jmeno)}</td><td>${esc(s.strana)}</td>${Object.keys(V).map(k=>`<td>${H.filter(h=>h[m.id]===k).length}</td>`).join("")}</tr>`)).join("")}</table></div>`;
-  else out=`<div class="hero"><h1>Světlá přehledně</h1><p>Statistiky hlasování zastupitelů, přehledné informace a novinky z města na jednom místě.</p></div><h2>Nejnovější</h2>${grid(A.slice(0,6),aCard)}<h2>Poslední hlasování</h2>${grid(H.slice(0,6),hCard)}`;
+  else out=`<div class="hero"><h1>Světlá přehledně</h1><p>Co se děje na zastupitelstvu, srozumitelně.</p></div><h2>Nejnovější</h2>${grid(A.slice(0,6),aCard)}<h2>Poslední hlasování</h2>${grid(H.slice(0,6),hCard)}`;
   document.getElementById("obsah").innerHTML=out;scrollTo(0,0);
 }
 const load=f=>fetch(`content/${f}.json`,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
-Promise.all(["clanky","hlasovani","zastupitele"].map(load)).then(([a,h,z])=>{data={a,h,z};render();addEventListener("hashchange",render)})
+// Soubor se skrytými zastupitelstvy vznikne až při prvním uložení v redakci.
+Promise.all([...["clanky","hlasovani","zastupitele"].map(load),load("skryta").catch(()=>[])]).then(([a,h,z,s])=>{data={a,h,z,s:Array.isArray(s)?s:[]};render();addEventListener("hashchange",render)})
   .catch(()=>document.getElementById("obsah").textContent="Obsah se nepodařilo načíst.");
