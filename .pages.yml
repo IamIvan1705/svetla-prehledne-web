@@ -8,6 +8,7 @@ content:
     path: content/clanky.json
     list: true
     fields:
+      - { name: skryto, label: Skrýt na webu (rozpracované), type: boolean }
       - { name: nadpis, label: Nadpis, type: string, required: true }
       - { name: typ, label: Typ, type: select, required: true, options: { values: [Novinka, Článek, Shrnutí zastupitelstva] } }
       - { name: datum, label: Datum, type: date, required: true }
@@ -20,6 +21,7 @@ content:
     path: content/hlasovani.json
     list: true
     fields:
+      - { name: skryto, label: Skrýt na webu (rozpracované), type: boolean }
       - { name: nazev, label: O čem se hlasovalo, type: string, required: true }
       - { name: datum, label: Datum zastupitelstva, type: date, required: true }
       - { name: popis, label: Popis, type: text }
@@ -45,3 +47,10 @@ content:
       - { name: prasek_v, label: "V. Prášek (Světelská iniciativa)", type: select, required: true, options: { values: [{ value: pro, label: Pro }, { value: proti, label: Proti }, { value: zdrzel, label: Zdržel/a se }, { value: nehlasoval, label: Nehlasoval/a }] } }
       - { name: adam_j, label: "J. Adam (Změna pro Světlou)", type: select, required: true, options: { values: [{ value: pro, label: Pro }, { value: proti, label: Proti }, { value: zdrzel, label: Zdržel/a se }, { value: nehlasoval, label: Nehlasoval/a }] } }
       - { name: pajerova_d, label: "D. Pajerová (Změna pro Světlou)", type: select, required: true, options: { values: [{ value: pro, label: Pro }, { value: proti, label: Proti }, { value: zdrzel, label: Zdržel/a se }, { value: nehlasoval, label: Nehlasoval/a }] } }
+  - name: skryta
+    label: Skrytá zastupitelstva
+    type: file
+    path: content/skryta.json
+    list: true
+    fields:
+      - { name: datum, label: Datum skrytého zastupitelstva, type: date, required: true }
