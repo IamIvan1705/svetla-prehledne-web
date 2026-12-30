@@ -7,12 +7,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+footer{background:#666;color:#fff;padding:32px 24px;text-align:left;font-size:1rem}
+.foot{max-width:960px;margin:0 auto}.foot h2{color:#fff;font-style:normal;margin:0 0 28px}
+.social{display:flex;justify-content:center;gap:24px}
+.social a{width:58px;height:58px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;color:#fff}
+.foot hr{border:0;border-top:3px solid #fff;margin:40px 0}
+.claim{font-weight:600;font-size:1.2rem}.small{font-size:.85rem;color:#ddd}
+</style>
 </head>
 <body>
 <header><a href="#/" class="logo"><img src="media/logo.png" alt="SnS přehledně"></a>
 <nav><a href="#/clanky">Články</a><a href="#/hlasovani">Hlasování</a><a href="#/zastupitele">Zastupitelé</a></nav></header>
 <main id="obsah">Načítám…</main>
-<footer>Světlá přehledně není oficiální web města Světlá nad Sázavou.</footer>
+<footer><div class="foot">
+<h2>Sledujte nás na sociálních sítích</h2>
+<div class="social">
+<a href="https://www.facebook.com/profile.php?id=61591569407136" target="_blank" rel="noopener" aria-label="Facebook"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M14 22v-8h3l.5-4H14V8c0-1.1.4-2 2-2h1.7V2.4C17.2 2.3 16 2.2 14.8 2.2 12 2.2 10 3.9 10 7v3H7v4h3v8z"/></svg></a>
+<a href="https://www.instagram.com/sns.prehledne/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></a>
+</div>
+<hr>
+<p class="claim">Transparentní pohled na dění ve Světlé nad Sázavou.</p>
+<p class="small">© 2026 SNS Přehledně. Všechna práva vyhrazena.<br>Nejde o oficiální web města Světlá nad Sázavou.</p>
+</div></footer>
 <script src="app.js"></script>
 </body>
 </html>
