@@ -4,31 +4,38 @@
     "clenove": [
       {
         "id": "bezouska_m",
-        "jmeno": "M. Bezouška"
+        "jmeno": "M. Bezouška",
+        "cele": "Martin Bezouška"
       },
       {
         "id": "boudnikova_l",
-        "jmeno": "L. Boudníková"
+        "jmeno": "L. Boudníková",
+        "cele": "Lenka Boudníková"
       },
       {
         "id": "filippi_a",
-        "jmeno": "A. Filippi"
+        "jmeno": "A. Filippi",
+        "cele": "Alena Filippi"
       },
       {
         "id": "hula_r",
-        "jmeno": "R. Hůla"
+        "jmeno": "R. Hůla",
+        "cele": "Roman Hůla"
       },
       {
         "id": "korinek_j",
-        "jmeno": "J. Kořínek"
+        "jmeno": "J. Kořínek",
+        "cele": "Jakub Kořínek"
       },
       {
         "id": "lepeskova_k",
-        "jmeno": "K. Lepešková"
+        "jmeno": "K. Lepešková",
+        "cele": "Kateřina Lepešková"
       },
       {
         "id": "rosecky_t",
-        "jmeno": "T. Rosecký"
+        "jmeno": "T. Rosecký",
+        "cele": "Tomáš Rosecký"
       }
     ]
   },
@@ -37,23 +44,28 @@
     "clenove": [
       {
         "id": "aubrecht_f",
-        "jmeno": "F. Aubrecht"
+        "jmeno": "F. Aubrecht",
+        "cele": "František Aubrecht"
       },
       {
         "id": "cudlinova_j",
-        "jmeno": "J. Cudlínová"
+        "jmeno": "J. Cudlínová",
+        "cele": "Jana Cudlínová"
       },
       {
         "id": "cihak_p",
-        "jmeno": "P. Čihák"
+        "jmeno": "P. Čihák",
+        "cele": "Petr Čihák"
       },
       {
         "id": "prasek_j",
-        "jmeno": "J. Prášek"
+        "jmeno": "J. Prášek",
+        "cele": "Jan Prášek"
       },
       {
         "id": "tourek_j",
-        "jmeno": "J. Tourek"
+        "jmeno": "J. Tourek",
+        "cele": "Jan Tourek"
       }
     ]
   },
@@ -62,15 +74,18 @@
     "clenove": [
       {
         "id": "slosrova_m",
-        "jmeno": "M. Šlosrová"
+        "jmeno": "M. Šlosrová",
+        "cele": "Martina Šlosrová"
       },
       {
         "id": "vorlickova_r",
-        "jmeno": "R. Vorlíčková"
+        "jmeno": "R. Vorlíčková",
+        "cele": "Radka Vorlíčková"
       },
       {
         "id": "wagner_t",
-        "jmeno": "T. Wagner"
+        "jmeno": "T. Wagner",
+        "cele": "Tomáš Wagner"
       }
     ]
   },
@@ -79,11 +94,13 @@
     "clenove": [
       {
         "id": "reichl_r",
-        "jmeno": "R. Reichl"
+        "jmeno": "R. Reichl",
+        "cele": "Roman Reichl"
       },
       {
         "id": "valenta_j",
-        "jmeno": "J. Valenta"
+        "jmeno": "J. Valenta",
+        "cele": "Jaroslav Valenta"
       }
     ]
   },
@@ -92,11 +109,13 @@
     "clenove": [
       {
         "id": "myslivcova_j",
-        "jmeno": "J. Myslivcová"
+        "jmeno": "J. Myslivcová",
+        "cele": "Jana Myslivcová"
       },
       {
         "id": "prasek_v",
-        "jmeno": "V. Prášek"
+        "jmeno": "V. Prášek",
+        "cele": "Václav Prášek"
       }
     ]
   },
@@ -105,11 +124,13 @@
     "clenove": [
       {
         "id": "adam_j",
-        "jmeno": "J. Adam"
+        "jmeno": "J. Adam",
+        "cele": "Josef Adam"
       },
       {
         "id": "pajerova_d",
-        "jmeno": "D. Pajerová"
+        "jmeno": "D. Pajerová",
+        "cele": "Dana Pajerová"
       }
     ]
   }

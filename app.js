@@ -23,6 +23,8 @@ const grid=(l,f)=>l.length?`<div class="grid">${l.map(f).join("")}</div>`:"<p>Za
 let opened="";
 const groups=H=>{const g={};H.forEach(h=>(g[String(h.datum).slice(0,10)]??=[]).push(h));
   return Object.entries(g).map(([d,l])=>`<details class="meeting"${d===opened?" open":""}><summary>Zastupitelstvo ${datum(d)}<small>Počet hlasování: ${l.length}</small></summary>${grid(l.sort((a,b)=>a._i-b._i),hCard)}</details>`).join("")||"<p>Zatím tu nic není.</p>"};
+// Podíl hlasování, kde je u zastupitele "Nehlasoval/a".
+const absence=(H,id)=>{const l=H.filter(h=>V[h[id]]);return l.length?`${Math.round(100*l.filter(h=>h[id]==="nehlasoval").length/l.length)} %`:"–"};
 function render(){
   const [,page="",id]=location.hash.split("/");
   // Skryté záznamy se na webu nezobrazují ani nezapočítávají.
@@ -36,7 +38,7 @@ function render(){
     out=`<div class="hero"><h1>${esc(h.nazev)}</h1><p>Zastupitelstvo ${datum(h.datum)}</p></div><p>${esc(h.popis)}</p>${/^https:\/\//.test(h.video||"")?`<p><a href="${esc(h.video)}">Záznam z jednání</a></p>`:""}${badge(h)}
     <div class="totals">${Object.keys(V).map(k=>`<div>${icon(k)}${V[k][1]}: ${c[k]}</div>`).join("")}</div>
     <div class="parties">${data.z.map(s=>`<div class="party"><h3>${esc(s.strana)}</h3>${s.clenove.map(m=>`<div class="person">${icon(h[m.id])}${esc(m.jmeno)}</div>`).join("")}</div>`).join("")}</div>`;}}
-  else if(page==="zastupitele")out=`<h2>Jak kdo hlasoval</h2><p>Součet za všechna zveřejněná hlasování.</p><div class="table"><table><tr><th>Zastupitel</th><th>Strana</th>${Object.values(V).map(v=>`<th>${v[1]}</th>`).join("")}</tr>${data.z.flatMap(s=>s.clenove.map(m=>`<tr><td>${esc(m.jmeno)}</td><td>${esc(s.strana)}</td>${Object.keys(V).map(k=>`<td>${H.filter(h=>h[m.id]===k).length}</td>`).join("")}</tr>`)).join("")}</table></div>`;
+  else if(page==="zastupitele")out=`<h2>Jak kdo hlasoval</h2><p>Součet za všechna zveřejněná hlasování. Absence udává, v kolika procentech z nich zastupitel nehlasoval.</p><div class="table"><table><tr><th>Zastupitel</th><th>Strana</th>${Object.values(V).map(v=>`<th>${v[1]}</th>`).join("")}<th>Absence</th></tr>${data.z.flatMap(s=>s.clenove.map(m=>`<tr><td>${esc(m.cele||m.jmeno)}</td><td>${esc(s.strana)}</td>${Object.keys(V).map(k=>`<td>${H.filter(h=>h[m.id]===k).length}</td>`).join("")}<td>${absence(H,m.id)}</td></tr>`)).join("")}</table></div>`;
   else out=`<div class="hero"><h1>Světlá přehledně</h1><p>Co se děje na zastupitelstvu, srozumitelně.</p></div><h2>Nejnovější</h2>${grid(A.slice(0,6),aCard)}<h2>Poslední hlasování</h2>${grid(H.slice(0,6),hCard)}`;
   document.getElementById("obsah").innerHTML=out;scrollTo(0,0);
 }
