@@ -2,7 +2,7 @@
   "zastupitelstva": [
     {
       "datum": "2026-12-09",
-      "skryto": false,
+      "skryto": true,
       "hlasovani": [
         {
           "nazev": "Strategický plán města na období 2027–2037",
