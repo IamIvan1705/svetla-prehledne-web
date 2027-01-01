@@ -47,4 +47,3 @@ tr:nth-child(odd) td{background:#fcfbfb}
 @media(max-width:600px){header{position:static;justify-content:center}nav{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.card,nav a{transition:none}}
 .foot h2::after{display:none}
-article h2,article h3{font-weight:400;text-transform:none}
